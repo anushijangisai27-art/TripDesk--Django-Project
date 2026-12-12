@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Destinations{% endblock title %}
+
+{% block body %}
+<section class="simple-page container">
+    <p class="eyebrow">TRAVELLO DESTINATIONS</p>
+    <h1>Find your next getaway.</h1>
+    <p class="simple-page-lead">Explore sample trips and open any destination to see its details.</p>
+    <a class="btn btn-dark rounded-pill px-4" href="{% url 'destinations' %}">Browse destinations</a>
+</section>
+{% endblock body %}

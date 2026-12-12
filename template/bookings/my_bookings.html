@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings{% endblock title %}
+
+{% block body %}
+<section class="container py-5">
+    <p class="eyebrow">YOUR TRIPS</p>
+    <h1 class="mb-4">My Bookings</h1>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %}" role="status">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    <div class="row g-3">
+        {% for booking in bookings %}
+            <div class="col-12">
+                <article class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between gap-3">
+                        <div>
+                            <h2 class="h5 mb-1">{{ booking.destination.name }}</h2>
+                            <small class="text-secondary">Reference #{{ booking.pk }}</small>
+                            <p class="text-secondary mb-1">
+                                Travel date: {{ booking.travel_date }} · {{ booking.number_of_people }} people
+                            </p>
+                            <p class="mb-1">Total: ${{ booking.total_price }}</p>
+                            <p class="mb-0">Status: <strong>{{ booking.get_status_display }}</strong></p>
+                            {% if booking.assigned_to %}
+                                <p class="text-secondary mb-0">Trip contact: {{ booking.assigned_to.name }}</p>
+                            {% endif %}
+                        </div>
+                        {% if booking.status == "pending" and booking.user_id == user.id %}
+                            <form method="post" action="{% url 'bookings:cancel' booking.pk %}" class="align-self-md-center">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-danger rounded-pill" type="submit">Cancel booking</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <h2 class="h4">No bookings yet</h2>
+                    <p>Choose a destination to request your first trip.</p>
+                    <a class="btn btn-dark rounded-pill px-4" href="{% url 'destinations' %}">Browse destinations</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock body %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}About Travello{% endblock title %}
+
+{% block body %}
+<section class="simple-page container">
+    <p class="eyebrow">ABOUT TRAVELLO</p>
+    <h1>Travel is better when it feels like your own.</h1>
+    <p class="simple-page-lead">Travello is a small travel discovery demo made with Django. Browse a few sample destinations, read their trip details, and see how a database model powers a real website.</p>
+    <a class="btn btn-dark rounded-pill px-4" href="{% url 'destinations' %}">Explore destinations</a>
+</section>
+{% endblock body %}
